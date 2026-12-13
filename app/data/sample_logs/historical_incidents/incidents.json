@@ -1,0 +1,74 @@
+[
+  {
+    "incident_id": "INC-101",
+    "service": "PaymentService",
+    "severity": "HIGH",
+    "error_type": "HTTP 503",
+    "description": "Payment Service returned HTTP 503 during checkout. Multiple payment requests failed.",
+    "root_cause": "Database connection pool exhaustion prevented Payment Service from processing requests.",
+    "resolution": "Increased database connection pool capacity and optimized connection handling."
+  },
+  {
+    "incident_id": "INC-102",
+    "service": "OrderService",
+    "severity": "HIGH",
+    "error_type": "Database Connection Timeout",
+    "description": "Order Service failed to establish a database connection while processing customer orders.",
+    "root_cause": "Database server was overloaded and connections exceeded the configured timeout.",
+    "resolution": "Optimized database queries and adjusted connection timeout settings."
+  },
+  {
+    "incident_id": "INC-103",
+    "service": "InventoryService",
+    "severity": "MEDIUM",
+    "error_type": "Inventory API Timeout",
+    "description": "Inventory Service failed to respond within the configured timeout while checking product availability.",
+    "root_cause": "Inventory API experienced increased response times due to high request volume.",
+    "resolution": "Implemented caching and optimized inventory lookup operations."
+  },
+  {
+    "incident_id": "INC-104",
+    "service": "PaymentService",
+    "severity": "HIGH",
+    "error_type": "Payment Gateway Timeout",
+    "description": "Payment Service experienced repeated timeouts while communicating with the external payment gateway.",
+    "root_cause": "External payment gateway experienced network connectivity issues.",
+    "resolution": "Implemented retry logic with exponential backoff and improved timeout handling."
+  },
+  {
+    "incident_id": "INC-105",
+    "service": "OrderService",
+    "severity": "MEDIUM",
+    "error_type": "Authentication Failure",
+    "description": "Order Service rejected API requests because authentication tokens were expired.",
+    "root_cause": "Expired authentication tokens were not refreshed correctly.",
+    "resolution": "Updated token refresh logic and improved authentication error handling."
+  },
+  {
+    "incident_id": "INC-106",
+    "service": "PaymentService",
+    "severity": "HIGH",
+    "error_type": "HTTP 500",
+    "description": "Payment Service returned HTTP 500 while processing transactions.",
+    "root_cause": "An unhandled null value caused an exception in the payment processing logic.",
+    "resolution": "Added input validation and exception handling to prevent unhandled failures."
+  },
+  {
+    "incident_id": "INC-107",
+    "service": "InventoryService",
+    "severity": "HIGH",
+    "error_type": "Database Deadlock",
+    "description": "Inventory updates failed because multiple transactions attempted to update the same product records.",
+    "root_cause": "Concurrent database transactions caused deadlocks during inventory updates.",
+    "resolution": "Optimized transaction ordering and implemented retry handling for deadlocks."
+  },
+  {
+    "incident_id": "INC-108",
+    "service": "OrderService",
+    "severity": "HIGH",
+    "error_type": "OutOfMemoryError",
+    "description": "Order Service crashed while processing a large batch of orders.",
+    "root_cause": "Memory consumption exceeded the configured JVM heap size.",
+    "resolution": "Optimized batch processing and adjusted JVM memory configuration."
+  }
+]
