@@ -5,7 +5,12 @@ import streamlit as st
 import requests
 
 
-API_URL = "http://127.0.0.1:8000/investigate"
+import os
+
+API_URL = os.getenv(
+    "API_URL",
+    "http://127.0.0.1:8000/investigate"
+)
 
 
 st.set_page_config(
