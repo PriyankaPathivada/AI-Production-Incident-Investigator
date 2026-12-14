@@ -33,6 +33,7 @@ certifi==2026.11.20
     #   httpcore
     #   httpx
     #   langchain-core
+    #   langchain-openai
     #   requests
 charset-normalizer==3.5.3
     # via requests
@@ -98,7 +99,6 @@ httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscrip
 huggingface-hub==2.7.0
     # via
     #   kernels
-    #   langchain-huggingface
     #   sentence-transformers
     #   tokenizers
     #   transformers
@@ -140,13 +140,13 @@ langchain-core==1.9.4
     # via
     #   langchain-classic
     #   langchain-community
-    #   langchain-huggingface
+    #   langchain-openai
     #   langchain-text-splitters
     #   langgraph
     #   langgraph-checkpoint
     #   langgraph-prebuilt
     #   langgraph-sdk
-langchain-huggingface==1.3.0
+langchain-openai==1.8.9
     # via ai-production-incident-investigator
 langchain-protocol==0.0.22
     # via
@@ -257,7 +257,9 @@ nvidia-nvshmem-cu13==3.7.2 ; sys_platform == 'linux'
 nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
 openai==3.68.0
-    # via ai-production-incident-investigator
+    # via
+    #   ai-production-incident-investigator
+    #   langchain-openai
 opentelemetry-api==1.46.1
     # via fastapi
 ormsgpack==1.13.1
@@ -326,7 +328,9 @@ referencing==0.37.0
     #   jsonschema
     #   jsonschema-specifications
 regex==2026.12.10
-    # via transformers
+    # via
+    #   tiktoken
+    #   transformers
 requests==2.34.2
     # via
     #   ai-production-incident-investigator
@@ -335,6 +339,7 @@ requests==2.34.2
     #   langsmith
     #   requests-toolbelt
     #   streamlit
+    #   tiktoken
 requests-toolbelt==1.0.0
     # via langsmith
 rich==15.0.0
@@ -385,9 +390,10 @@ tenacity==9.2.1
     #   langchain-core
 threadpoolctl==3.8.0
     # via scikit-learn
+tiktoken==0.14.0
+    # via langchain-openai
 tokenizers==0.23.3
     # via
-    #   langchain-huggingface
     #   sentence-transformers
     #   transformers
 tomlkit==0.15.3
