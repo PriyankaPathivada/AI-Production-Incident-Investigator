@@ -9,6 +9,38 @@ This application helps developers investigate production failures by
 analyzing application logs, retrieving similar historical incidents,
 and generating evidence-based root-cause hypotheses.
 
+## Live Demo
+
+The AI Production Incident Investigator is deployed
+and accessible through a public Streamlit application.
+
+### Application
+
+[Launch AI Incident Investigator](https://genai-incident-investigator.streamlit.app/)
+
+### Backend API
+
+[FastAPI Swagger Documentation](https://ai-production-incident-investigator-376e.onrender.com/docs)
+
+### Source Code
+
+[GitHub Repository](https://github.com/PriyankaPathivada/ai-production-incident-investigator)
+
+### Demo Instructions
+
+1. Open the Streamlit application.
+2. Upload a sample production log file.
+3. Enter an investigation question.
+4. Click Investigate.
+5. Review log analysis, similar incidents, and the AI report.
+
+Example question:
+
+Why did order ORD-1025 fail?
+
+Note: The backend uses Render's free hosting tier,
+so the first request after inactivity may take longer.
+
 ## Features
 
 - Application log upload and analysis
@@ -26,26 +58,51 @@ and generating evidence-based root-cause hypotheses.
 
 | Component | Technology |
 |---|---|
-| Programming | Python |
-| Backend | FastAPI |
+| Programming Language | Python |
+| Backend API | FastAPI |
 | Frontend | Streamlit |
-| AI Orchestration | LangGraph |
-| LLM | Microsoft Foundry |
-| Embeddings | Hugging Face |
-| Vector Database | FAISS |
-| Database | PostgreSQL |
+| AI Workflow Orchestration | LangGraph |
+| LLM | Microsoft Foundry (gpt-4.1-mini) |
+| Embedding Model | Microsoft Foundry (text-embedding-3-small) |
+| Retrieval Architecture | Retrieval-Augmented Generation (RAG) |
+| Vector Search | FAISS |
+| Database | PostgreSQL (Supabase) |
+| Backend Hosting | Render |
+| Frontend Hosting | Streamlit Community Cloud |
 | Dependency Management | uv |
+| Version Control | Git and GitHub |
 
 ## System Architecture
 
-1. User uploads application logs through Streamlit.
-2. FastAPI receives the investigation request.
-3. LangGraph executes the investigation workflow.
-4. Log Analysis identifies errors and warnings.
-5. FAISS retrieves similar historical incidents.
-6. Microsoft Foundry generates an investigation report.
-7. PostgreSQL stores the investigation results.
-8. Streamlit displays the findings.
+User
+  |
+  v
+Streamlit Community Cloud
+  |
+  v
+FastAPI Backend (Render)
+  |
+  v
+LangGraph Investigation Workflow
+  |
+  +--> Log Parsing and Error Analysis
+  |
+  +--> Historical Incident Retrieval
+  |       |
+  |       +--> Microsoft Foundry Embeddings
+  |       +--> FAISS Similarity Search
+  |
+  +--> Root Cause Investigation
+          |
+          +--> Microsoft Foundry (gpt-4.1-mini)
+  |
+  v
+Investigation Report
+  |
+  +--> Supabase PostgreSQL
+  |
+  v
+Streamlit Dashboard
 
 ## Project Structure
 
@@ -58,6 +115,34 @@ and generating evidence-based root-cause hypotheses.
 - `app/dashboard/`: Streamlit interface
 - `data/`: Synthetic incident datasets
 - `tests/`: Component tests
+## Deployment
+
+The application is deployed without Docker.
+
+### Backend
+
+FastAPI is hosted on Render using Python and Uvicorn.
+
+### Frontend
+
+Streamlit is hosted on Streamlit Community Cloud.
+
+### Database
+
+Supabase provides hosted PostgreSQL for storing
+investigation reports.
+
+### AI Services
+
+Microsoft Foundry provides:
+
+- gpt-4.1-mini for investigation report generation.
+- text-embedding-3-small for semantic embeddings.
+
+### Configuration
+
+API keys and database credentials are stored in
+environment variables rather than committed to GitHub.
 
 ## Installation
 
